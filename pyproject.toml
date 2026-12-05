@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phm-signal-toolkit"
+version = "0.1.0"
+description = "Deterministic synthetic vibration signals, spectral diagnostics, and transparent baseline anomaly scoring"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Jerry Li", email = "erim@mail.grokbot.com"}]
+keywords = ["phm", "vibration", "signal-processing", "diagnostics"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4,<9"]
+
+[project.scripts]
+phm-toolkit = "phm_signal_toolkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/erim-team/phm-signal-toolkit"
+Issues = "https://github.com/erim-team/phm-signal-toolkit/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
