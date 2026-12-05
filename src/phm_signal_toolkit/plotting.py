@@ -83,14 +83,14 @@ def render_diagnostic_svg(
     assert faulty.fault_frequency_hz is not None
 
     width, height = 1100, 700
-    top_box = (70.0, 70.0, 990.0, 230.0)
-    bottom_box = (70.0, 390.0, 990.0, 230.0)
+    top_box = (70.0, 82.0, 990.0, 218.0)
+    bottom_box = (70.0, 398.0, 990.0, 222.0)
     view_seconds = min(0.25, duration_s)
     sample_count = int(view_seconds * sample_rate_hz)
     wave_t = normal.time_s[:sample_count]
     wave_normal = normal.signal[:sample_count]
     wave_fault = faulty.signal[:sample_count]
-    y_abs = max(float(np.max(np.abs(wave_normal))), float(np.max(np.abs(wave_fault)))) * 1.15
+    y_abs = max(float(np.max(np.abs(wave_normal))), float(np.max(np.abs(wave_fault)))) * 1.18
 
     freq_n, env_n = envelope_spectrum(normal.signal, sample_rate_hz)
     freq_f, env_f = envelope_spectrum(faulty.signal, sample_rate_hz)
@@ -101,7 +101,7 @@ def render_diagnostic_svg(
     valid_n = freq_n <= max_freq
     freq_n = freq_n[valid_n]
     env_n = env_n[valid_n]
-    env_max = max(float(np.max(env_n)), float(np.max(env_f))) * 1.18
+    env_max = max(float(np.max(env_n)), float(np.max(env_f))) * 1.28
 
     parts: list[str] = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="PHM envelope diagnostic demo">',
@@ -122,14 +122,14 @@ def render_diagnostic_svg(
     parts.append(_line(_polyline(dx, dy, top_box, xlim, ylim), "#48d6d2", 1.5, 0.95))
     dx, dy = _decimate(wave_t, wave_fault)
     parts.append(_line(_polyline(dx, dy, top_box, xlim, ylim), "#ffad4f", 1.35, 0.9))
-    parts.append(_text(84, 94, "Time waveform — first 250 ms", color="#c9d6e4", weight=650))
-    parts.append(_text(1045, 94, f"shaft {shaft_rpm:.0f} rpm", anchor="end", color="#91a1b5"))
+    parts.append(_text(72, 72, "Time waveform — first 250 ms", color="#c9d6e4", weight=650))
+    parts.append(_text(1058, 72, f"shaft {shaft_rpm:.0f} rpm", anchor="end", color="#91a1b5"))
 
     flim = (0.0, float(max_freq))
     elim = (0.0, env_max)
     parts.append(_line(_polyline(freq_n, env_n, bottom_box, flim, elim), "#48d6d2", 1.6, 0.95))
     parts.append(_line(_polyline(freq_f, env_f, bottom_box, flim, elim), "#ffad4f", 1.7, 0.95))
-    parts.append(_text(84, 414, "Envelope spectrum — modulation at the bearing fault frequency", color="#c9d6e4", weight=650))
+    parts.append(_text(72, 388, "Envelope spectrum — modulation at the bearing fault frequency", color="#c9d6e4", weight=650))
 
     left, top, chart_width, chart_height = bottom_box
     bottom = top + chart_height
@@ -139,7 +139,7 @@ def render_diagnostic_svg(
             continue
         mx = left + marker / max_freq * chart_width
         parts.append(f'<line x1="{mx:.1f}" y1="{top}" x2="{mx:.1f}" y2="{bottom}" stroke="#ff6f91" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.85" />')
-        parts.append(_text(mx, top + 15 + (harmonic - 1) * 15, f"{harmonic}× BPFO {marker:.1f} Hz", size=11, color="#ff9eb7"))
+        parts.append(_text(mx + 6, top + 20, f"{harmonic}× BPFO {marker:.1f} Hz", size=11, color="#ff9eb7", weight=600))
 
     for hz in range(0, int(max_freq) + 1, 100):
         tx = left + hz / max_freq * chart_width
