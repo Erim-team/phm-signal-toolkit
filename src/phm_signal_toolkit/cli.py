@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import __version__
 from .features import BaselineDetector, feature_dict
 from .plotting import render_diagnostic_svg
 from .spectral import envelope_spectrum, top_k_peaks
@@ -130,6 +131,7 @@ def cmd_render_demo(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="phm-toolkit", description="Synthetic PHM signal generation and transparent diagnostics")
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     generate = subparsers.add_parser("generate", help="write a deterministic synthetic waveform CSV")

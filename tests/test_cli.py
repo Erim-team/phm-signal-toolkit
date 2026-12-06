@@ -1,6 +1,15 @@
 import json
+import pytest
 
+from phm_signal_toolkit import __version__
 from phm_signal_toolkit.cli import main
+
+
+def test_cli_version_flag(capsys):
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert __version__ in capsys.readouterr().out
 
 
 def test_cli_generate_and_analyze_round_trip(tmp_path, capsys):
