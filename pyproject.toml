@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "phm-signal-toolkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic synthetic vibration signals, spectral diagnostics, and transparent baseline anomaly scoring"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,8 +30,8 @@ dev = ["pytest>=7.4,<9"]
 phm-toolkit = "phm_signal_toolkit.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/erim-team/phm-signal-toolkit"
-Issues = "https://github.com/erim-team/phm-signal-toolkit/issues"
+Homepage = "https://github.com/Erim-team/phm-signal-toolkit"
+Issues = "https://github.com/Erim-team/phm-signal-toolkit/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

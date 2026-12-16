@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.0
+
+- Added NumPy STFT magnitudes and a shared-scale SVG comparison for three synthetic conditions.
+- Added `phm-toolkit render-benchmark` with deterministic JSON and Markdown summaries and baseline scores.
+
 ## v0.1.0 — 2026-12-06
 
 ### Added

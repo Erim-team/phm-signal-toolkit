@@ -11,6 +11,7 @@ import numpy as np
 from . import __version__
 from .features import BaselineDetector, feature_dict
 from .plotting import render_diagnostic_svg
+from .spectrogram import render_benchmark
 from .spectral import envelope_spectrum, top_k_peaks
 from .synthetic import REGIMES, generate_signal
 
@@ -129,6 +130,12 @@ def cmd_render_demo(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_compare(args: argparse.Namespace) -> int:
+    rows = render_benchmark(Path(args.output_dir), args.seed)
+    print(json.dumps(rows, indent=2, allow_nan=False))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="phm-toolkit", description="Synthetic PHM signal generation and transparent diagnostics")
     parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
@@ -158,6 +165,10 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("--output", default="docs/assets/envelope_spectrum_demo.svg")
     _add_signal_options(render)
     render.set_defaults(func=cmd_render_demo)
+    compare = subparsers.add_parser("render-benchmark", help="write three STFT panels and JSON/Markdown metrics")
+    compare.add_argument("--output-dir", default="docs/assets")
+    compare.add_argument("--seed", type=int, default=42)
+    compare.set_defaults(func=cmd_compare)
     return parser
 
 

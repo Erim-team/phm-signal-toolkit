@@ -32,14 +32,15 @@ def _polyline(
     y = np.asarray(y, dtype=float)
     px = left + (x - x0) / (x1 - x0) * width
     py = top + height - (y - y0) / (y1 - y0) * height
-    points = " ".join(f"{a:.2f},{b:.2f}" for a, b in zip(px, py))
+    # Store hundredths of a pixel as integers to keep dense SVG paths compact.
+    points = " ".join(f"{round(a * 100)},{round(b * 100)}" for a, b in zip(px, py))
     return points
 
 
 def _line(points: str, color: str, width: float = 1.6, opacity: float = 1.0) -> str:
     return (
         f'<polyline points="{points}" fill="none" stroke="{color}" '
-        f'stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round" opacity="{opacity}" />'
+        f'transform="scale(.01)" stroke-width="{width * 100:g}" stroke-linejoin="round" stroke-linecap="round" opacity="{opacity}" />'
     )
 
 
