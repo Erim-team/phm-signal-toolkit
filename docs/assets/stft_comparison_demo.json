@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "sample_rate_hz": 12000,
+  "conditions": [
+    {
+      "condition": "Healthy",
+      "rms": 0.029580858141562076,
+      "peak_to_peak": 0.10160019096072875,
+      "crest_factor": 1.8182461983191682,
+      "kurtosis": 1.7390705164844378,
+      "skewness": -0.19082109787495835,
+      "dominant_freq_hz": 30.0,
+      "shaft_band_energy_ratio": 0.9961987581986538,
+      "high_band_energy_ratio": 0.0036470833644163523,
+      "score": 1.8468270374601383
+    },
+    {
+      "condition": "Bearing Wear",
+      "rms": 0.12973894176604428,
+      "peak_to_peak": 1.6545921822898255,
+      "crest_factor": 6.954477345808047,
+      "kurtosis": 10.563490090969989,
+      "skewness": 0.5205433084729753,
+      "dominant_freq_hz": 30.0,
+      "shaft_band_energy_ratio": 0.05560181551768406,
+      "high_band_energy_ratio": 0.9388299754601889,
+      "score": 24644.374000106825
+    },
+    {
+      "condition": "Shaft Misalignment",
+      "rms": 0.30261985099856625,
+      "peak_to_peak": 1.1710113208391366,
+      "crest_factor": 2.0127341890492385,
+      "kurtosis": 2.0757991813952645,
+      "skewness": -0.06350744391136365,
+      "dominant_freq_hz": 60.0,
+      "shaft_band_energy_ratio": 0.9961995542329888,
+      "high_band_energy_ratio": 0.003646319613216979,
+      "score": 18647.78772342437
+    }
+  ]
+}
